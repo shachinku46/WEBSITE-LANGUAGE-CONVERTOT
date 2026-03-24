@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SACHIN • AI Code Converter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+        
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .logo-font { font-family: 'Space Grotesk', sans-serif; }
+
+        #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+        .glass { background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.12); }
+
+        .neon-text { text-shadow: 0 0 15px #00f3ff, 0 0 30px #a855f7; }
+
+        .logo-img { filter: drop-shadow(0 0 25px #00f3ff); }
+    </style>
+</head>
+<body class="bg-slate-950 text-white overflow-x-hidden">
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-slate-950/90 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <img src="https://media.discordapp.net/attachments/1476076373931196557/1476204149463842907/AC_logo_512x512.png?ex=69c3357f&is=69c1e3ff&hm=b2034867619c9027019ec302057645857842c9ab76a7e86eb91946ab0cb06797&=&format=webp&quality=lossless&width=768&height=768" 
+                     alt="SACHIN Logo" class="logo-img w-12 h-12 rounded-2xl object-cover">
+                <span class="text-4xl font-bold logo-font tracking-tighter neon-text">SACHIN</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-10 text-sm font-medium">
+                <a href="#converter" class="hover:text-cyan-400 transition">Converter</a>
+                <a href="#features" class="hover:text-cyan-400 transition">Features</a>
+                <a href="#languages" class="hover:text-cyan-400 transition">Languages</a>
+            </div>
+            
+            <button onclick="document.getElementById('converter').scrollIntoView({behavior:'smooth'})" 
+                    class="px-8 py-3.5 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-2xl font-semibold hover:scale-105 transition-all shadow-lg shadow-cyan-500/50">
+                Start Converting Now
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="relative min-h-screen flex items-center justify-center">
+        <canvas id="particles"></canvas>
+        
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+            <div class="flex justify-center mb-6">
+                <img src="https://media.discordapp.net/attachments/1476076373931196557/1476204149463842907/AC_logo_512x512.png?ex=69c3357f&is=69c1e3ff&hm=b2034867619c9027019ec302057645857842c9ab76a7e86eb91946ab0cb06797&=&format=webp&quality=lossless&width=768&height=768" 
+                     alt="SACHIN Logo" class="logo-img w-32 h-32 rounded-3xl">
+            </div>
+            
+            <h1 class="text-7xl md:text-8xl font-bold logo-font tracking-tighter neon-text mb-4">SACHIN</h1>
+            <p class="text-4xl font-light text-slate-300 mb-10">The Most Beautiful AI Code Converter</p>
+            
+            <div class="flex flex-wrap justify-center gap-6 text-lg">
+                <div class="px-6 py-3 bg-white/5 border border-cyan-400/30 rounded-3xl">C# → C++</div>
+                <div class="px-6 py-3 bg-white/5 border border-cyan-400/30 rounded-3xl">Python → JavaScript</div>
+                <div class="px-6 py-3 bg-white/5 border border-cyan-400/30 rounded-3xl">HTML/CSS → React</div>
+            </div>
+            
+            <button onclick="document.getElementById('converter').scrollIntoView({behavior:'smooth'})" 
+                    class="mt-12 px-14 py-7 text-2xl font-bold rounded-3xl bg-gradient-to-r from-cyan-400 to-purple-500 hover:from-purple-500 hover:to-cyan-400 transition-all duration-500 shadow-2xl shadow-purple-500/60 flex items-center gap-4 mx-auto">
+                Launch the Magic ✨
+            </button>
+        </div>
+    </section>
+
+    <!-- CONVERTER -->
+    <section id="converter" class="py-24 relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="glass rounded-3xl p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <!-- Input -->
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="text-cyan-400 font-bold text-xl">FROM</span>
+                            <select id="fromLang" class="bg-slate-900 border border-white/20 rounded-2xl px-6 py-3 text-lg focus:border-cyan-400"></select>
+                        </div>
+                        <textarea id="inputCode" rows="14" 
+                                  class="w-full bg-slate-900 border border-white/10 rounded-3xl p-6 font-mono text-base resize-none focus:border-cyan-400"
+                                  placeholder="Paste your code here..."></textarea>
+                    </div>
+
+                    <!-- Output -->
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="text-purple-400 font-bold text-xl">TO</span>
+                            <select id="toLang" class="bg-slate-900 border border-white/20 rounded-2xl px-6 py-3 text-lg focus:border-purple-400"></select>
+                        </div>
+                        <div id="outputContainer" 
+                             class="w-full h-[420px] bg-slate-900 border border-white/10 rounded-3xl p-6 overflow-auto font-mono text-base">
+                            <pre id="outputCode"><code class="language-plaintext">Converted code will appear here...</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center mt-10">
+                    <button onclick="convertCode()" 
+                            class="px-16 py-6 text-2xl font-bold rounded-3xl bg-gradient-to-r from-cyan-400 to-purple-500 hover:scale-105 transition-all shadow-2xl shadow-cyan-400/50 flex items-center gap-3">
+                        <span>CONVERT WITH SACHIN AI</span>
+                        <span class="text-3xl">⚡</span>
+                    </button>
+                </div>
+
+                <div id="status" class="text-center mt-6 text-emerald-400 font-medium hidden">AI is thinking... ✨</div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const languages = ["C#","C++","Python","JavaScript","TypeScript","Java","HTML","CSS","Go","Rust","PHP","Ruby","Swift","Kotlin","SQL"];
+
+        // Populate selects
+        function populateLangs() {
+            const from = document.getElementById('fromLang');
+            const to = document.getElementById('toLang');
+            languages.forEach(lang => {
+                from.innerHTML += `<option value="${lang}">${lang}</option>`;
+                to.innerHTML += `<option value="${lang}">${lang}</option>`;
+            });
+            from.value = "C#";
+            to.value = "Python";
+        }
+
+        // Particle Background (best version)
+        let canvas, ctx, particles = [];
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 0.8;
+                this.speedX = Math.random() * 1.2 - 0.6;
+                this.speedY = Math.random() * 1.2 - 0.6;
+                this.color = Math.random() > 0.5 ? '#00f3ff' : '#c026d3';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            canvas = document.getElementById('particles');
+            ctx = canvas.getContext('2d');
+            
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            for (let i = 0; i < 220; i++) particles.push(new Particle());
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // Fake but beautiful conversion
+        async function convertCode() {
+            const input = document.getElementById('inputCode').value.trim();
+            const from = document.getElementById('fromLang').value;
+            const to = document.getElementById('toLang').value;
+            const status = document.getElementById('status');
+            const outputPre = document.getElementById('outputCode');
+
+            if (!input) return alert("Paste some code first bro 🔥");
+
+            status.classList.remove('hidden');
+            status.textContent = `Converting ${from} → ${to} with SACHIN AI...`;
+
+            await new Promise(r => setTimeout(r, 1600));
+
+            let result = `// SACHIN AI CONVERSION\n// ${from} → ${to}\n// Done in ${Math.floor(Math.random()*600)+300}ms\n\n`;
+            result += input;
+
+            // Tiny fun transformations
+            if (from === "C#" && to === "Python") result = result.replace(/;/g, "");
+            if (from === "Python" && to === "JavaScript") result = result.replace(/print\((.*)\)/g, "console.log($1)");
+
+            outputPre.innerHTML = `<code class="language-plaintext">${result}</code>`;
+            hljs.highlightAll();
+
+            status.classList.add('hidden');
+            createConfetti();
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 80; i++) {
+                const c = document.createElement('div');
+                c.style.position = 'fixed';
+                c.style.zIndex = '9999';
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.top = '-20px';
+                c.style.width = '9px';
+                c.style.height = '9px';
+                c.style.background = Math.random() > 0.5 ? '#00f3ff' : '#c026d3';
+                c.style.opacity = Math.random() * 0.8 + 0.6;
+                document.body.appendChild(c);
+
+                c.animate([
+                    { transform: 'translateY(0) rotate(0deg)' },
+                    { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random()*2000}deg)` }
+                ], { duration: Math.random() * 2500 + 2500, easing: 'cubic-bezier(0.25,0.1,0.25,1)' });
+
+                setTimeout(() => c.remove(), 5000);
+            }
+        }
+
+        // Init
+        window.onload = () => {
+            populateLangs();
+            initParticles();
+            
+            // Demo code
+            document.getElementById('inputCode').value = `using System;\n\npublic class Hello {\n    public static void Main() {\n        Console.WriteLine("Hello from SACHIN! ✨");\n    }\n}`;
+            
+            console.log("%cSACHIN Website Loaded - Best version ready 🔥", "color:#00f3ff; font-size:14px");
+        };
+    </script>
+</body>
+</html>
